@@ -1,0 +1,51 @@
+@model CreateQuoteViewModel
+@{
+    ViewData["Title"] = "Cotizar";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Los datos se envían a POST /api/quotes; la prima la calcula el backend.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="InsuredValue" class="form-label"></label>
+                <input asp-for="InsuredValue" class="form-control" />
+                <span asp-validation-for="InsuredValue" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Province" class="form-label"></label>
+                <input asp-for="Province" class="form-control" />
+                <span asp-validation-for="Province" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PropertyType" class="form-label"></label>
+                <select asp-for="PropertyType" class="form-select" asp-items="Html.GetEnumSelectList<Insurance.Web.Services.Api.Contracts.PropertyType>()"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CoverageLevel" class="form-label"></label>
+                <select asp-for="CoverageLevel" class="form-select" asp-items="Html.GetEnumSelectList<Insurance.Web.Services.Api.Contracts.CoverageLevel>()"></select>
+            </div>
+            <button type="submit" class="btn btn-primary">Obtener cotización</button>
+        </form>
+    </div>
+    @if (Model.Result is not null)
+    {
+        <div class="col-md-6">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">Resultado de la API</div>
+                <div class="card-body">
+                    <p><strong>Id de cotización:</strong> @Model.Result.QuoteId</p>
+                    <p><strong>Prima:</strong> @Model.Result.Premium.ToString("C")</p>
+                    <p><strong>Versión de reglas:</strong> @Model.Result.RulesVersion</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

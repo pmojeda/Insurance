@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Portal de seguros</h1>
+    <p class="lead">Cliente web que consume la API del backend. Sin cálculo de primas ni reglas de negocio en este proyecto.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Cotizar</h5>
+                <p class="card-text">Obtené una cotización pública sin iniciar sesión.</p>
+                <a class="btn btn-primary" asp-controller="Quotes" asp-action="Create">Ir a cotizar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Mis pólizas</h5>
+                <p class="card-text">Listá y cancelá pólizas con tu usuario (requiere login).</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-primary" asp-controller="Policies" asp-action="Index">Ver pólizas</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Siniestros</h5>
+                <p class="card-text">Registrá un siniestro sobre una póliza activa.</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-primary" asp-controller="Claims" asp-action="Create">Nuevo siniestro</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Insurance.Web/Insurance.Web.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,58 @@
+@model PoliciesIndexViewModel
+@using Insurance.Web.Services.Api.Contracts
+@{
+    ViewData["Title"] = "Mis pólizas";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (!Model.Policies.Any())
+{
+    <p class="text-muted">No hay pólizas para mostrar. Si usás el usuario demo, el backend en Development las siembra al arrancar.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Estado</th>
+                    <th>Cobertura</th>
+                    <th>Provincia</th>
+                    <th>Valor asegurado</th>
+                    <th>Creada</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var policy in Model.Policies)
+                {
+                    <tr>
+                        <td><small>@policy.Id</small></td>
+                        <td>@policy.Status</td>
+                        <td>@policy.CoverageLevel</td>
+                        <td>@policy.Province</td>
+                        <td>@policy.InsuredValue.ToString("N0")</td>
+                        <td>@policy.CreatedAt.ToLocalTime().ToString("g")</td>
+                        <td>
+                            @if (policy.Status == PolicyStatus.Active)
+                            {
+                                <form asp-action="Cancel" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Confirmás la cancelación de esta póliza?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="policyId" value="@policy.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<p class="mt-3">
+    <a class="btn btn-secondary" asp-controller="Claims" asp-action="Create">Registrar siniestro</a>
+</p>

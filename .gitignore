@@ -1,0 +1,16 @@
+Backend/.vs
+Backend/src/Api/Insurance.Api/bin
+Backend/src/Api/Insurance.Api/obj
+Backend/src/Application/Insurance.Application/obj
+Backend/src/Application/Insurance.Application/bin
+Backend/src/Domain/Insurance.Domain/bin
+Backend/src/Domain/Insurance.Domain/obj
+Backend/src/Infrastructure/Insurance.Infrastructure/bin
+Backend/src/Infrastructure/Insurance.Infrastructure/obj
+Backend/tests/IntegrationTests/Insurance.IntegrationTests/bin
+Backend/tests/IntegrationTests/Insurance.IntegrationTests/obj
+Backend/tests/UnitTests/Insurance.UnitTests/bin
+Backend/tests/UnitTests/Insurance.UnitTests/obj
+Frontend/.vs
+Frontend/src/Insurance.Web/bin
+Frontend/src/Insurance.Web/obj
